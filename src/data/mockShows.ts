@@ -1,5 +1,8 @@
 import type { Show } from "@/types";
 
+// Vite base 路径，适配 GitHub Pages 子路径部署
+const IMG_BASE = `${import.meta.env.BASE_URL}images/`;
+
 // 模拟演出数据 - 使用渐变色作为海报背景，更稳定且风格统一
 export const mockShows: Show[] = [
   {
@@ -125,8 +128,8 @@ export const mockShows: Show[] = [
     title: "JONY J 2026本命巡演",
     artist: "Jony J",
     poster: "linear-gradient(135deg, #0a0a1a 0%, #1e1b4b 100%)",
-    listImage: "/images/jony1.jpg",
-    bannerImage: "/images/jony.jpg",
+    listImage: `${IMG_BASE}jony1.jpg`,
+    bannerImage: `${IMG_BASE}jony.jpg`,
     venue: "Ovogo旺来现场（厦门华美空间店）",
     city: "厦门",
     category: "演唱会",
