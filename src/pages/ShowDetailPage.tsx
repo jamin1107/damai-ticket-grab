@@ -108,6 +108,8 @@ export default function ShowDetailPage() {
   }, [grabStore, show, selectedTier, session, quantity, addOrder, navigate]);
 
   const handleResultRetry = useCallback(() => {
+    if (!show) return;
+
     // 每次重试成功率降 20%
     retryCountRef.current += 1;
     const newRate = Math.max(0, 40 - retryCountRef.current * 20);
@@ -116,11 +118,33 @@ export default function ShowDetailPage() {
       // 售罄，不再允许重试
       setSoldOut(true);
       grabStore.setGrabResult(false, "该场演出门票已售罄，下次早点来哦");
-    } else {
-      grabStore.reset();
-      restart();
+      return;
     }
-  }, [grabStore, restart]);
+
+    // 直接再次抢票，不重新倒计时
+    grabStore.setPhase("grabbing");
+    queuingRef.current = true;
+
+    // 模拟排队 1-3 秒后出结果
+    const queueDelay = 1000 + Math.random() * 2000;
+    setTimeout(() => {
+      const rate = Math.max(0, 40 - retryCountRef.current * 20);
+      const success = rate > 0 && Math.random() * 100 < rate;
+      grabStore.setGrabResult(
+        success,
+        success ? "恭喜抢票成功！" : "系统繁忙，请再试一次",
+      );
+      addGrabRecord(
+        createGrabRecord({
+          showId: show.id,
+          showTitle: show.title,
+          reactionMs: grabStore.reactionMs,
+          success,
+        }),
+      );
+      queuingRef.current = false;
+    }, queueDelay);
+  }, [grabStore, show, addGrabRecord]);
 
   const handleSelectPayment = useCallback(
     (method: PaymentMethod) => {
