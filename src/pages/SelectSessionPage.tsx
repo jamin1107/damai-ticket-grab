@@ -13,8 +13,12 @@ export default function SelectSessionPage() {
   const show = id ? getShowById(id) : undefined;
 
   const [sessionId, setSessionId] = useState(show?.sessions[0].id ?? "");
-  const [tierId, setTierId] = useState("");
-  const [quantity, setQuantity] = useState(1);
+  const [tierId, setTierId] = useState(() => {
+    const firstSession = show?.sessions[0];
+    const firstAvailable = firstSession?.tiers.find((t) => !t.soldOut);
+    return firstAvailable?.id ?? "";
+  });
+  const [quantity, setQuantity] = useState(2);
 
   if (!show) {
     return (
@@ -69,7 +73,8 @@ export default function SelectSessionPage() {
                 key={s.id}
                 onClick={() => {
                   setSessionId(s.id);
-                  setTierId("");
+                  const firstAvailable = s.tiers.find((t) => !t.soldOut);
+                  setTierId(firstAvailable?.id ?? "");
                 }}
                 className={cn(
                   "px-4 py-2.5 rounded-xl text-sm font-medium transition-all border",
