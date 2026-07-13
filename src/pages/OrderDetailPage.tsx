@@ -191,6 +191,22 @@ export default function OrderDetailPage() {
               {/* 竖线 */}
               <div className="absolute left-[5px] top-2 bottom-2 w-px bg-white/10" />
 
+              {order.saleStartAt && (
+                <TimelineItem
+                  time={formatTime(order.saleStartAt)}
+                  label="放票（倒计时归零）"
+                  active
+                  color="#06b6d4"
+                />
+              )}
+              {order.grabAt && (
+                <TimelineItem
+                  time={formatTime(order.grabAt)}
+                  label="抢票（点击抢票）"
+                  active
+                  color="#fbbf24"
+                />
+              )}
               <TimelineItem
                 time={formatTime(order.createdAt)}
                 label="订单创建"

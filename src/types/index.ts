@@ -72,6 +72,10 @@ export interface Order {
   payment?: Payment;
   createdAt: string; // ISO 时间字符串
   paidAt?: string;
+  /** 放票时间（倒计时归零时刻） */
+  saleStartAt?: string;
+  /** 抢票时间（点击抢票时刻） */
+  grabAt?: string;
 }
 
 // 抢票记录

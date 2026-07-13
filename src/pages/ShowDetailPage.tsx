@@ -82,6 +82,8 @@ export default function ShowDetailPage() {
         tierPrice: selectedTier.price,
         quantity,
         reactionMs: grabStore.reactionMs,
+        saleStartAt: grabStore.saleStartAt,
+        grabAt: grabStore.grabAt,
       });
       addOrder(order);
       setCurrentOrder(order);

@@ -87,6 +87,8 @@ export function createOrder(params: {
   tierPrice: number;
   quantity: number;
   reactionMs: number;
+  saleStartAt?: string | null;
+  grabAt?: string | null;
 }): Order {
   const now = new Date().toISOString();
   return {
@@ -105,6 +107,8 @@ export function createOrder(params: {
     reactionMs: params.reactionMs,
     status: "pending_payment",
     createdAt: now,
+    saleStartAt: params.saleStartAt ?? undefined,
+    grabAt: params.grabAt ?? undefined,
   };
 }
 

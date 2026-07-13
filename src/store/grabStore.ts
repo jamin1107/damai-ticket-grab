@@ -18,6 +18,10 @@ interface GrabState {
   reactionMs: number; // 本次反应耗时
   grabResultMessage: string;
   paymentMethod: PaymentMethod | null;
+  // 放票时间（倒计时归零的墙钟时刻，ISO 字符串）
+  saleStartAt: string | null;
+  // 抢票时间（点击抢票的墙钟时刻，ISO 字符串）
+  grabAt: string | null;
   // 内部计时
   _readyTimestamp: number | null;
   // 操作
@@ -36,6 +40,8 @@ export const useGrabStore = create<GrabState>((set, get) => ({
   reactionMs: 0,
   grabResultMessage: "",
   paymentMethod: null,
+  saleStartAt: null,
+  grabAt: null,
   _readyTimestamp: null,
 
   setPhase: (phase) => set({ phase }),
@@ -46,6 +52,7 @@ export const useGrabStore = create<GrabState>((set, get) => ({
     set({
       phase: "ready",
       _readyTimestamp: performance.now(),
+      saleStartAt: new Date().toISOString(),
       countdownMs: 0,
     });
   },
@@ -53,7 +60,7 @@ export const useGrabStore = create<GrabState>((set, get) => ({
   recordReaction: () => {
     const ts = get()._readyTimestamp;
     const reactionMs = ts ? performance.now() - ts : 0;
-    set({ reactionMs });
+    set({ reactionMs, grabAt: new Date().toISOString() });
     return reactionMs;
   },
 
@@ -73,6 +80,8 @@ export const useGrabStore = create<GrabState>((set, get) => ({
       reactionMs: 0,
       grabResultMessage: "",
       paymentMethod: null,
+      saleStartAt: null,
+      grabAt: null,
       _readyTimestamp: null,
     }),
 }));
