@@ -1,4 +1,4 @@
-import { CheckCircle2, Frown, Zap } from "lucide-react";
+import { CheckCircle2, Frown, Zap, TicketX } from "lucide-react";
 import { formatMs } from "@/utils/storage";
 
 // 排队中遮罩
@@ -29,16 +29,26 @@ export function GrabResult({
   message,
   onContinue,
   onRetry,
+  soldOut = false,
 }: {
   success: boolean;
   message: string;
   onContinue: () => void;
   onRetry: () => void;
+  soldOut?: boolean;
 }) {
   return (
     <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in p-6">
       <div className="bg-stage-800 rounded-3xl p-6 w-full max-w-sm animate-pop-in border border-white/10 text-center">
-        {success ? (
+        {soldOut ? (
+          <>
+            <div className="w-16 h-16 rounded-full bg-red-500/15 flex items-center justify-center mx-auto mb-4">
+              <TicketX size={40} className="text-red-400" />
+            </div>
+            <h2 className="text-xl font-bold text-white mb-1">已售罄</h2>
+            <p className="text-white/50 text-sm mb-5">{message}</p>
+          </>
+        ) : success ? (
           <>
             <div className="w-16 h-16 rounded-full bg-damai/20 flex items-center justify-center mx-auto mb-4 animate-pop-in">
               <CheckCircle2 size={40} className="text-damai" />
@@ -57,7 +67,7 @@ export function GrabResult({
         )}
 
         <div className="flex gap-3">
-          {!success && (
+          {!success && !soldOut && (
             <button
               onClick={onRetry}
               className="flex-1 py-3 rounded-xl bg-stage-600 text-white font-semibold text-sm active:scale-95 transition-transform"

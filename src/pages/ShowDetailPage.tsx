@@ -25,12 +25,18 @@ export default function ShowDetailPage() {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [currentOrder, setCurrentOrder] = useState<Order | null>(null);
+  const [soldOut, setSoldOut] = useState(false);
 
   const grabStore = useGrabStore();
   const addOrder = useOrderStore((s) => s.addOrder);
   const addGrabRecord = useOrderStore((s) => s.addGrabRecord);
   const updateOrderStatus = useOrderStore((s) => s.updateOrderStatus);
   const queuingRef = useRef(false);
+  // 重试次数，控制成功率递减：40% → 20% → 0%（售罄）
+  const retryCountRef = useRef(0);
+
+  // 当前成功率 = max(0, 40 - 重试次数 × 20)
+  const getSuccessRate = () => Math.max(0, 40 - retryCountRef.current * 20);
 
   // 倒计时
   const { remainingMs, isCritical, isEnded, restart } = useCountdown({
@@ -52,9 +58,13 @@ export default function ShowDetailPage() {
     // 模拟排队 1-3 秒
     const queueDelay = 1000 + Math.random() * 2000;
     setTimeout(() => {
-      // 70% 成功率
-      const success = Math.random() < 0.7;
-      grabStore.setGrabResult(success, success ? "恭喜抢票成功！" : "当前排队人数过多，请重试");
+      // 动态成功率：初始 40%，每次重试降 20%
+      const rate = getSuccessRate();
+      const success = rate > 0 && Math.random() * 100 < rate;
+      grabStore.setGrabResult(
+        success,
+        success ? "恭喜抢票成功！" : "系统繁忙，请再试一次",
+      );
       addGrabRecord(
         createGrabRecord({
           showId: show.id,
@@ -89,14 +99,27 @@ export default function ShowDetailPage() {
       setCurrentOrder(order);
       setShowPaymentSelect(true);
     } else {
+      // 失败/售罄后点"返回"，回首页
+      grabStore.reset();
+      setSoldOut(false);
+      retryCountRef.current = 0;
+      navigate("/");
+    }
+  }, [grabStore, show, selectedTier, session, quantity, addOrder, navigate]);
+
+  const handleResultRetry = useCallback(() => {
+    // 每次重试成功率降 20%
+    retryCountRef.current += 1;
+    const newRate = Math.max(0, 40 - retryCountRef.current * 20);
+
+    if (newRate <= 0) {
+      // 售罄，不再允许重试
+      setSoldOut(true);
+      grabStore.setGrabResult(false, "该场演出门票已售罄，下次早点来哦");
+    } else {
       grabStore.reset();
       restart();
     }
-  }, [grabStore, show, selectedTier, session, quantity, addOrder, restart]);
-
-  const handleResultRetry = useCallback(() => {
-    grabStore.reset();
-    restart();
   }, [grabStore, restart]);
 
   const handleSelectPayment = useCallback(
@@ -297,7 +320,7 @@ export default function ShowDetailPage() {
             <ul className="text-[11px] text-white/50 space-y-1 leading-relaxed">
               <li>· 倒计时归零瞬间点击「立即抢票」</li>
               <li>· 系统记录你的反应耗时（毫秒级）</li>
-              <li>· 抢票成功率 70%，可重复练习</li>
+              <li>· 初始成功率 40%，每次重试降 20%</li>
               <li>· 支持支付宝/微信模拟支付</li>
             </ul>
           </div>
@@ -327,6 +350,7 @@ export default function ShowDetailPage() {
           message={grabStore.grabResultMessage}
           onContinue={handleResultContinue}
           onRetry={handleResultRetry}
+          soldOut={soldOut}
         />
       )}
 
@@ -363,11 +387,15 @@ export default function ShowDetailPage() {
           onClose={() => {
             setShowSuccess(false);
             grabStore.reset();
+            setSoldOut(false);
+            retryCountRef.current = 0;
             restart();
           }}
           onViewOrders={() => {
             setShowSuccess(false);
             grabStore.reset();
+            setSoldOut(false);
+            retryCountRef.current = 0;
             navigate("/orders");
           }}
         />
