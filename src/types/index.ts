@@ -86,6 +86,13 @@ export interface GrabRecord {
   createdAt: string;
 }
 
+// 实名观演人
+export interface Attendee {
+  id: string;
+  name: string;
+  idCard: string; // 脱敏身份证号
+}
+
 // 统计数据
 export interface Stats {
   totalGrabs: number;
