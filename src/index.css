@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #08080c;
+  color: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 滚动条隐藏 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 手机壳阴影 */
+.phone-shell {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 30px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 120px -30px rgba(255, 45, 45, 0.15);
+}
+
+/* 舞台光晕背景 */
+.stage-glow {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 45, 45, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 100%, rgba(255, 214, 110, 0.06), transparent 60%),
+    #0f0f14;
+}
+
+/* 噪点纹理 */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 渐变遮罩 */
+.fade-bottom {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* 文字渐变 */
+.text-gradient-red {
+  background: linear-gradient(135deg, #ff5757, #ff2d2d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #ffe89a, #ffb84d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+  background: rgba(26, 26, 34, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 抢票按钮发光 */
+.grab-btn-glow {
+  background: linear-gradient(135deg, #ff5757, #ff2d2d);
+  box-shadow:
+    0 4px 20px rgba(255, 45, 45, 0.4),
+    0 0 40px rgba(255, 45, 45, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.grab-btn-glow:active {
+  transform: scale(0.97);
+  box-shadow:
+    0 2px 10px rgba(255, 45, 45, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 支付宝按钮 */
+.alipay-btn {
+  background: linear-gradient(135deg, #3d8bff, #1677ff);
+  box-shadow: 0 4px 16px rgba(22, 119, 255, 0.35);
+}
+
+/* 微信按钮 */
+.wechat-btn {
+  background: linear-gradient(135deg, #2dd47e, #07c160);
+  box-shadow: 0 4px 16px rgba(7, 193, 96, 0.35);
+}
+
+/* 排队转圈 */
+.queue-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 45, 45, 0.15);
+  border-top-color: #ff2d2d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* 指纹扫描动画 */
+.fingerprint-scan {
+  position: relative;
+  overflow: hidden;
+}
+.fingerprint-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  animation: scan-line 1.5s ease-in-out infinite;
+}
+
+/* 成功对勾动画 */
+@keyframes draw-check {
+  0% { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 0; }
+}
+.check-path {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: draw-check 0.5s ease-out 0.2s forwards;
+}
+
+/* 粒子爆炸 */
+@keyframes particle-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+.particle {
+  animation: particle-fly 0.8s ease-out forwards;
+}
+
+/* 数字翻转 */
+@keyframes flip-down {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-10px); opacity: 0; }
+  51% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.flip-down {
+  animation: flip-down 0.4s ease-in-out;
+}
