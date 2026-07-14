@@ -6,12 +6,14 @@ import ConfirmOrderPage from "@/pages/ConfirmOrderPage";
 import OrdersPage from "@/pages/OrdersPage";
 import OrderDetailPage from "@/pages/OrderDetailPage";
 import StatsPage from "@/pages/StatsPage";
+import SearchPage from "@/pages/SearchPage";
 
 export default function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/show/:id" element={<ShowDetailPage />} />
         <Route path="/show/:id/select" element={<SelectSessionPage />} />
         <Route path="/show/:id/confirm" element={<ConfirmOrderPage />} />

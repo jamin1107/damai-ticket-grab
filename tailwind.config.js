@@ -11,13 +11,13 @@ export default {
       colors: {
         // 大麦品牌色
         damai: {
-          DEFAULT: "#FF2D2D",
+          DEFAULT: "#FF2E2E",
           50: "#FFF1F1",
           100: "#FFDEDE",
           200: "#FFBFBF",
           300: "#FF9494",
           400: "#FF5757",
-          500: "#FF2D2D",
+          500: "#FF2E2E",
           600: "#E63E3E",
           700: "#C92E2E",
           800: "#A52626",
@@ -35,17 +35,26 @@ export default {
           light: "#E7F8EE",
           dark: "#069654",
         },
-        // 舞台深色系
-        stage: {
-          950: "#08080C",
-          900: "#0F0F14",
-          800: "#16161E",
-          700: "#1A1A22",
-          600: "#22222E",
-          500: "#2C2C3A",
-          400: "#3A3A4A",
+        // 大麦中性色（浅色主题）
+        ink: {
+          900: "#18181A", // 主文字
+          700: "#303133", // 正文
+          500: "#626366", // 次要文字
+          400: "#949599", // 辅助文字
+          300: "#C9C9CC", // 占位
         },
-        gold: "#FFD66E",
+        // 浅色背景系（沿用 stage 命名以兼容旧引用）
+        stage: {
+          950: "#FFFFFF", // 卡片白
+          900: "#F2F3F5", // 页面背景
+          800: "#FFFFFF", // 卡片
+          700: "#FFFFFF", // 卡片
+          600: "#F7F8FA", // 悬停/禁用
+          500: "#E4E4E6", // 分割线
+          400: "#949599", // 辅助文字
+          300: "#E4E4E6",
+        },
+        gold: "#FF8A00",
       },
       fontFamily: {
         sans: ['"Noto Sans SC"', "system-ui", "sans-serif"],
@@ -66,8 +75,8 @@ export default {
       },
       keyframes: {
         "pulse-red": {
-          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255, 45, 45, 0.7)" },
-          "50%": { boxShadow: "0 0 0 16px rgba(255, 45, 45, 0)" },
+          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255, 46, 46, 0.7)" },
+          "50%": { boxShadow: "0 0 0 16px rgba(255, 46, 46, 0)" },
         },
         "countdown-tick": {
           "0%, 100%": { transform: "scale(1)" },

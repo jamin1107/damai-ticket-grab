@@ -46,7 +46,7 @@ export default function ConfirmOrderPage() {
   if (!show || !session || !tier) {
     return (
       <Layout>
-        <div className="flex-1 flex items-center justify-center text-white/50">
+        <div className="flex-1 flex items-center justify-center text-ink-400">
           订单信息有误
         </div>
       </Layout>
@@ -198,55 +198,53 @@ export default function ConfirmOrderPage() {
 
   return (
     <Layout showNav={false}>
-      {/* 头部 */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-white/5">
+      {/* 头部（大麦风格：白底 + 返回 + 标题） */}
+      <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-[#E4E4E6]">
         <button
           onClick={() => navigate(`/show/${show.id}/select`)}
-          className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center active:scale-90 transition-transform"
+          className="w-8 h-8 flex items-center justify-center rounded-full bg-[#F2F3F5] active:scale-90 transition-transform"
         >
-          <ChevronLeft size={20} className="text-white" />
+          <ChevronLeft size={18} className="text-ink-900" />
         </button>
-        <h1 className="text-base font-bold text-white">确认订单</h1>
+        <h1 className="text-base font-bold text-ink-900">确认订单</h1>
       </div>
 
-      <div className="flex-1 overflow-y-auto pb-24">
-        {/* 票务信息 */}
-        <div className="px-5 py-4 border-b border-white/5">
-          <div className="rounded-xl bg-stage-700 border border-white/5 p-4">
-            <p className="text-sm font-bold text-white mb-3">{show.title}</p>
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-white/40">场次</span>
-                <span className="text-white/80">{session.label} {session.time}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-white/40">票档</span>
-                <span className="text-white/80">{tier.name}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-white/40">张数</span>
-                <span className="text-white/80">{quantity} 张</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-white/40">单价</span>
-                <span className="text-white/80">¥{tier.price}</span>
-              </div>
-              <div className="flex justify-between pt-2 border-t border-white/5">
-                <span className="text-white/40">合计</span>
-                <span className="text-damai font-bold text-base">¥{totalAmount}</span>
-              </div>
+      <div className="flex-1 overflow-y-auto pb-24 bg-stage-900">
+        {/* 票务信息卡片 */}
+        <div className="mx-4 mt-3 bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <p className="text-sm font-bold text-ink-900 mb-3">{show.title}</p>
+          <div className="space-y-2 text-[13px]">
+            <div className="flex justify-between">
+              <span className="text-ink-400">场次</span>
+              <span className="text-ink-700">{session.label} {session.time}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-ink-400">票档</span>
+              <span className="text-ink-700">{tier.name}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-ink-400">张数</span>
+              <span className="text-ink-700">{quantity} 张</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-ink-400">单价</span>
+              <span className="text-ink-700">¥{tier.price}</span>
+            </div>
+            <div className="flex justify-between pt-2 border-t border-[#E4E4E6]">
+              <span className="text-ink-400">合计</span>
+              <span className="text-damai font-bold text-base">¥{totalAmount}</span>
             </div>
           </div>
         </div>
 
-        {/* 实名观演人 */}
-        <div className="px-5 py-4 border-b border-white/5">
+        {/* 实名观演人卡片 */}
+        <div className="mx-4 mt-2.5 bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-              <UserCheck size={14} className="text-damai" />
+            <h2 className="text-[13px] font-bold text-ink-500 flex items-center gap-1.5">
+              <UserCheck size={13} className="text-damai" />
               实名观演人
             </h2>
-            <span className="text-[11px] text-white/40">
+            <span className="text-[11px] text-ink-400">
               需选 {quantity} 人 · 已选 {selectedAttendeeIds.length}
             </span>
           </div>
@@ -258,23 +256,23 @@ export default function ConfirmOrderPage() {
                   key={attendee.id}
                   onClick={() => toggleAttendee(attendee.id)}
                   className={cn(
-                    "w-full flex items-center gap-3 p-3 rounded-xl border transition-all",
+                    "w-full flex items-center gap-3 p-3 rounded-lg border transition-all",
                     selected
-                      ? "bg-stage-700 border-damai/50"
-                      : "bg-stage-700 border-white/5 hover:border-white/10",
+                      ? "bg-damai-50 border-damai"
+                      : "bg-white border-[#E4E4E6]",
                   )}
                 >
                   <div
                     className={cn(
                       "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
-                      selected ? "bg-damai border-damai" : "border-white/20",
+                      selected ? "bg-damai border-damai" : "border-[#C9C9CC]",
                     )}
                   >
                     {selected && <Check size={12} className="text-white" />}
                   </div>
                   <div className="flex-1 text-left">
-                    <p className="text-sm font-semibold text-white">{attendee.name}</p>
-                    <p className="text-[11px] text-white/40 mt-0.5">{attendee.idCard}</p>
+                    <p className="text-sm font-semibold text-ink-900">{attendee.name}</p>
+                    <p className="text-[11px] text-ink-400 mt-0.5">{attendee.idCard}</p>
                   </div>
                 </button>
               );
@@ -287,10 +285,10 @@ export default function ConfirmOrderPage() {
           )}
         </div>
 
-        {/* 支付方式 */}
-        <div className="px-5 py-4 border-b border-white/5">
-          <h2 className="text-sm font-bold text-white mb-3 flex items-center gap-1.5">
-            <Shield size={14} className="text-damai" />
+        {/* 支付方式卡片 */}
+        <div className="mx-4 mt-2.5 bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <h2 className="text-[13px] font-bold text-ink-500 mb-3 flex items-center gap-1.5">
+            <Shield size={13} className="text-damai" />
             支付方式
           </h2>
           <div className="space-y-2">
@@ -323,45 +321,45 @@ export default function ConfirmOrderPage() {
         </div>
 
         {/* 温馨提示 */}
-        <div className="px-5 py-4">
-          <div className="glass-card rounded-xl p-3.5">
-            <p className="text-[11px] text-white/40 leading-relaxed">
-              · 点击「立即提交」后系统将尝试抢票
-              <br />
-              · 初始成功率 40%，每次重试降 20%
-              <br />
-              · 抢票成功后自动拉起支付弹窗
-              <br />
-              · 本页面为手速训练模拟，不会产生真实交易
-            </p>
-          </div>
+        <div className="mx-4 mt-2.5 bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <p className="text-[11px] text-ink-400 leading-relaxed">
+            · 点击「立即提交」后系统将尝试抢票
+            <br />
+            · 初始成功率 40%，每次重试降 20%
+            <br />
+            · 抢票成功后自动拉起支付弹窗
+            <br />
+            · 本页面为手速训练模拟，不会产生真实交易
+          </p>
         </div>
       </div>
 
-      {/* 底部提交栏 */}
+      {/* 底部提交栏（大麦风格：白底 + 实付金额 + 红色胶囊按钮） */}
       <div
-        className="sticky bottom-0 z-50 glass-card border-t border-white/10 px-4 py-3"
+        className="sticky bottom-0 z-50 bg-white border-t border-[#E4E4E6] px-4 py-3"
         style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
       >
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-white/50">应付</span>
-          <div className="flex items-baseline gap-0.5">
-            <span className="text-sm text-damai font-bold">¥</span>
-            <span className="text-2xl font-bold text-white font-display">{totalAmount}</span>
+        <div className="flex items-center justify-between">
+          <div>
+            <span className="text-[11px] text-ink-400">应付</span>
+            <div className="flex items-baseline gap-0.5">
+              <span className="text-sm text-damai font-bold">¥</span>
+              <span className="text-2xl font-bold text-damai font-display">{totalAmount}</span>
+            </div>
           </div>
+          <button
+            onClick={handleSubmit}
+            disabled={!canSubmit}
+            className={cn(
+              "px-10 py-3 rounded-full font-bold text-base transition-all",
+              canSubmit
+                ? "grab-btn-glow text-white"
+                : "bg-[#F2F3F5] text-ink-300 cursor-not-allowed",
+            )}
+          >
+            {grabStore.phase === "grabbing" ? "排队中..." : "立即提交"}
+          </button>
         </div>
-        <button
-          onClick={handleSubmit}
-          disabled={!canSubmit}
-          className={cn(
-            "w-full py-3.5 rounded-2xl font-bold text-base transition-all",
-            canSubmit
-              ? "grab-btn-glow text-white"
-              : "bg-stage-600 text-white/30 cursor-not-allowed",
-          )}
-        >
-          {grabStore.phase === "grabbing" ? "排队中..." : "立即提交"}
-        </button>
       </div>
 
       {/* 排队中 */}
@@ -434,28 +432,26 @@ function PaymentOption({
     <button
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-3 p-3.5 rounded-2xl border transition-all",
-        selected
-          ? "bg-stage-700 border-damai/50 shadow-lg shadow-damai/10"
-          : "bg-stage-700 border-white/5 hover:border-white/10",
+        "w-full flex items-center gap-3 p-3 rounded-lg border transition-all",
+        selected ? "bg-damai-50 border-damai" : "bg-white border-[#E4E4E6]",
       )}
     >
       {logo}
       <div className="flex-1 text-left">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-white text-sm">{name}</span>
+          <span className="font-semibold text-ink-900 text-sm">{name}</span>
           {badge && (
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-damai/20 text-damai font-bold">
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-damai text-white font-bold">
               {badge}
             </span>
           )}
         </div>
-        <p className="text-[11px] text-white/40 mt-0.5">{desc}</p>
+        <p className="text-[11px] text-ink-400 mt-0.5">{desc}</p>
       </div>
       <div
         className={cn(
           "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
-          selected ? "bg-damai border-damai" : "border-white/20",
+          selected ? "bg-damai border-damai" : "border-[#C9C9CC]",
         )}
       >
         {selected && <Check size={12} className="text-white" />}

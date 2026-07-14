@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Show } from "@/types";
 
 // 每个演出者的视觉配置
@@ -50,6 +51,38 @@ export const POSTER_THEMES: Record<string, PosterTheme> = {
     accent2: "#06b6d4",
     pattern: "urban",
   },
+  // 张杰 - 星际蓝银风
+  "张杰": {
+    bgFrom: "#0a1a3a",
+    bgTo: "#1e3a6a",
+    accent: "#60a5fa",
+    accent2: "#a78bfa",
+    pattern: "stars",
+  },
+  // 邓紫棋 - 紫海梦幻风
+  "邓紫棋": {
+    bgFrom: "#1a0a2e",
+    bgTo: "#4a1a6a",
+    accent: "#c084fc",
+    accent2: "#f0abfc",
+    pattern: "geometric",
+  },
+  // 周深 - 空灵深海风
+  "周深": {
+    bgFrom: "#0a1a2e",
+    bgTo: "#1e3a5c",
+    accent: "#7dd3fc",
+    accent2: "#a5b4fc",
+    pattern: "spotlight",
+  },
+  // 李荣浩 - 暖调简约风
+  "李荣浩": {
+    bgFrom: "#1a1410",
+    bgTo: "#3a2e26",
+    accent: "#d4a574",
+    accent2: "#e8c896",
+    pattern: "urban",
+  },
 };
 
 function getTheme(artist: string): PosterTheme {
@@ -71,9 +104,10 @@ export function ShowPoster({
 }) {
   const theme = getTheme(show.artist);
   const imageSrc = variant === "banner" ? show.bannerImage : show.listImage;
+  const [imgError, setImgError] = useState(false);
 
-  // 有图片则渲染图片海报
-  if (imageSrc) {
+  // 有图片且未加载失败则渲染图片海报；图片加载失败时自动回退到 SVG 海报
+  if (imageSrc && !imgError) {
     return (
       <div
         className={`relative overflow-hidden ${rounded ? "rounded-2xl" : ""} ${className ?? ""}`}
@@ -84,6 +118,7 @@ export function ShowPoster({
           alt={`${show.artist} - ${show.title}`}
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
+          onError={() => setImgError(true)}
         />
         {/* 渐变遮罩，保证文字可读性 */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />

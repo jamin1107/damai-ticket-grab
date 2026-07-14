@@ -4,11 +4,11 @@ import { formatMs } from "@/utils/storage";
 // 排队中遮罩
 export function QueuingOverlay({ message }: { message: string }) {
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 backdrop-blur-md animate-fade-in">
       <div className="flex flex-col items-center">
         <div className="queue-spinner mb-5" />
-        <p className="text-white font-semibold text-lg">{message}</p>
-        <p className="text-white/50 text-sm mt-2">正在为您锁定座位...</p>
+        <p className="text-ink-900 font-semibold text-lg">{message}</p>
+        <p className="text-ink-500 text-sm mt-2">正在为您锁定座位...</p>
         <div className="flex gap-1.5 mt-4">
           {[0, 1, 2].map((i) => (
             <span
@@ -38,31 +38,31 @@ export function GrabResult({
   soldOut?: boolean;
 }) {
   return (
-    <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in p-6">
-      <div className="bg-stage-800 rounded-3xl p-6 w-full max-w-sm animate-pop-in border border-white/10 text-center">
+    <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/40 backdrop-blur-md animate-fade-in p-6">
+      <div className="bg-white rounded-2xl p-6 w-full max-w-sm animate-pop-in shadow-xl text-center">
         {soldOut ? (
           <>
-            <div className="w-16 h-16 rounded-full bg-red-500/15 flex items-center justify-center mx-auto mb-4">
-              <TicketX size={40} className="text-red-400" />
+            <div className="w-16 h-16 rounded-full bg-damai-50 flex items-center justify-center mx-auto mb-4">
+              <TicketX size={40} className="text-damai" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">已售罄</h2>
-            <p className="text-white/50 text-sm mb-5">{message}</p>
+            <h2 className="text-xl font-bold text-ink-900 mb-1">已售罄</h2>
+            <p className="text-ink-500 text-sm mb-5">{message}</p>
           </>
         ) : success ? (
           <>
-            <div className="w-16 h-16 rounded-full bg-damai/20 flex items-center justify-center mx-auto mb-4 animate-pop-in">
+            <div className="w-16 h-16 rounded-full bg-damai-50 flex items-center justify-center mx-auto mb-4 animate-pop-in">
               <CheckCircle2 size={40} className="text-damai" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">抢票成功！</h2>
-            <p className="text-white/50 text-sm mb-5">{message}</p>
+            <h2 className="text-xl font-bold text-ink-900 mb-1">抢票成功！</h2>
+            <p className="text-ink-500 text-sm mb-5">{message}</p>
           </>
         ) : (
           <>
-            <div className="w-16 h-16 rounded-full bg-stage-600 flex items-center justify-center mx-auto mb-4">
-              <Frown size={40} className="text-white/40" />
+            <div className="w-16 h-16 rounded-full bg-[#F2F3F5] flex items-center justify-center mx-auto mb-4">
+              <Frown size={40} className="text-ink-400" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">很遗憾</h2>
-            <p className="text-white/50 text-sm mb-5">{message}</p>
+            <h2 className="text-xl font-bold text-ink-900 mb-1">很遗憾</h2>
+            <p className="text-ink-500 text-sm mb-5">{message}</p>
           </>
         )}
 
@@ -70,14 +70,14 @@ export function GrabResult({
           {!success && !soldOut && (
             <button
               onClick={onRetry}
-              className="flex-1 py-3 rounded-xl bg-stage-600 text-white font-semibold text-sm active:scale-95 transition-transform"
+              className="flex-1 py-3 rounded-full bg-[#F2F3F5] text-ink-700 font-semibold text-sm active:scale-95 transition-transform"
             >
               再试一次
             </button>
           )}
           <button
             onClick={onContinue}
-            className="flex-1 py-3 rounded-xl grab-btn-glow text-white font-semibold text-sm active:scale-95 transition-transform"
+            className="flex-1 py-3 rounded-full grab-btn-glow text-white font-semibold text-sm active:scale-95 transition-transform"
           >
             {success ? "去支付" : "返回"}
           </button>
@@ -89,11 +89,11 @@ export function GrabResult({
 
 // 手速等级计算
 function getSpeedLevel(ms: number) {
-  if (ms === 0) return { label: "新手", color: "#94A3B8", icon: "🌱" };
-  if (ms < 300) return { label: "闪电侠", color: "#2dd47e", icon: "⚡" };
+  if (ms === 0) return { label: "新手", color: "#949599", icon: "🌱" };
+  if (ms < 300) return { label: "闪电侠", color: "#07c160", icon: "⚡" };
   if (ms < 500) return { label: "快手达人", color: "#07c160", icon: "🚀" };
-  if (ms < 800) return { label: "熟练选手", color: "#FFD66E", icon: "🎯" };
-  if (ms < 1200) return { label: "普通选手", color: "#FF9F45", icon: "💪" };
+  if (ms < 800) return { label: "熟练选手", color: "#FF8A00", icon: "🎯" };
+  if (ms < 1200) return { label: "普通选手", color: "#E38330", icon: "💪" };
   return { label: "需多练习", color: "#FF5757", icon: "📚" };
 }
 
@@ -110,36 +110,36 @@ export function PaymentSuccessOverlay({
   const level = getSpeedLevel(reactionMs);
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 backdrop-blur-md animate-fade-in p-6">
-      <div className="bg-stage-800 rounded-3xl p-6 w-full max-w-sm animate-pop-in border border-white/10 text-center">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-md animate-fade-in p-6">
+      <div className="bg-white rounded-2xl p-6 w-full max-w-sm animate-pop-in shadow-xl text-center">
         {/* 成功图标 */}
-        <div className="w-20 h-20 rounded-full bg-damai/20 flex items-center justify-center mx-auto mb-4 relative">
+        <div className="w-20 h-20 rounded-full bg-damai-50 flex items-center justify-center mx-auto mb-4 relative">
           <CheckCircle2 size={50} className="text-damai animate-pop-in" />
           <div className="absolute inset-0 rounded-full border-2 border-damai/30 animate-ping" />
         </div>
 
-        <h2 className="text-2xl font-bold text-white mb-1">支付成功</h2>
-        <p className="text-white/50 text-sm mb-4">
+        <h2 className="text-2xl font-bold text-ink-900 mb-1">支付成功</h2>
+        <p className="text-ink-500 text-sm mb-4">
           恭喜！您已成功抢到门票
         </p>
 
         {/* 手速数据卡片 */}
-        <div className="bg-stage-900 rounded-2xl p-4 mb-5 text-left">
+        <div className="bg-[#F7F8FA] rounded-xl p-4 mb-5 text-left">
           <div className="flex items-center gap-1.5 mb-3">
-            <Zap size={13} className="text-gold" />
-            <span className="text-xs font-bold text-white/60">本次手速数据</span>
+            <Zap size={13} className="text-damai" />
+            <span className="text-xs font-bold text-ink-500">本次手速数据</span>
           </div>
 
           {/* 反应耗时 */}
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-white/40">反应耗时</span>
+            <span className="text-xs text-ink-400">反应耗时</span>
             <span className="text-3xl font-bold font-mono text-gradient-red">
               {formatMs(reactionMs)}
             </span>
           </div>
 
           {/* 进度条 */}
-          <div className="h-2 rounded-full bg-stage-600 overflow-hidden mb-2">
+          <div className="h-2 rounded-full bg-[#E4E4E6] overflow-hidden mb-2">
             <div
               className="h-full rounded-full transition-all duration-1000"
               style={{
@@ -148,8 +148,8 @@ export function PaymentSuccessOverlay({
                   reactionMs < 300
                     ? "linear-gradient(90deg,#2dd47e,#07c160)"
                     : reactionMs < 800
-                      ? "linear-gradient(90deg,#ffd66e,#ffb84d)"
-                      : "linear-gradient(90deg,#ff5757,#ff2d2d)",
+                      ? "linear-gradient(90deg,#ffb84d,#ff8a00)"
+                      : "linear-gradient(90deg,#ff5757,#ff2e2e)",
               }}
             />
           </div>
@@ -165,7 +165,7 @@ export function PaymentSuccessOverlay({
                 {level.label}
               </span>
             </div>
-            <div className="flex gap-2 text-[10px] text-white/30">
+            <div className="flex gap-2 text-[10px] text-ink-400">
               <span>闪电</span>
               <span>优秀</span>
               <span>需练习</span>
@@ -176,13 +176,13 @@ export function PaymentSuccessOverlay({
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 py-3 rounded-xl bg-stage-600 text-white font-semibold text-sm active:scale-95 transition-transform"
+            className="flex-1 py-3 rounded-full bg-[#F2F3F5] text-ink-700 font-semibold text-sm active:scale-95 transition-transform"
           >
             继续抢票
           </button>
           <button
             onClick={onViewOrders}
-            className="flex-1 py-3 rounded-xl grab-btn-glow text-white font-semibold text-sm active:scale-95 transition-transform"
+            className="flex-1 py-3 rounded-full grab-btn-glow text-white font-semibold text-sm active:scale-95 transition-transform"
           >
             查看订单
           </button>
